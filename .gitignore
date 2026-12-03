@@ -1,0 +1,19 @@
+# Sensitive runtime & vault data
+data/
+.agents/
+*.vault.key
+*.key
+*.log
+
+# Unity client runtime assets (shipped in GitHub Release ZIP)
+client/
+
+# Build & release artifacts
+release/
+*.zip
+*.exe
+*.exe~
+*.syso
+*.bak
+*.tmp
+output_log.txt

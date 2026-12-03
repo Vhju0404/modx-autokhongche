@@ -1,0 +1,55 @@
+{
+  "RT_GROUP_ICON": {
+    "APP": {
+      "0000": [
+        "../build/appicon.png"
+      ]
+    }
+  },
+  "RT_MANIFEST": {
+    "#1": {
+      "0409": {
+        "identity": {
+          "name": "ModX.HTeam.AutoKhongChe",
+          "version": "1.0.0.0"
+        },
+        "description": "MOD X · H TEAM — Auto Khống Chế QLTK",
+        "minimum-os": "win7",
+        "execution-level": "as invoker",
+        "ui-access": false,
+        "auto-elevate": false,
+        "dpi-awareness": "system",
+        "disable-theming": false,
+        "disable-window-filtering": false,
+        "high-resolution-scrolling-aware": false,
+        "ultra-high-resolution-scrolling-aware": false,
+        "long-path-aware": true,
+        "printer-driver-isolation": false,
+        "gdi-scaling": false,
+        "segment-heap": false,
+        "use-common-controls-v6": true
+      }
+    }
+  },
+  "RT_VERSION": {
+    "#1": {
+      "0000": {
+        "fixed": {
+          "file_version": "1.0.0.0",
+          "product_version": "1.0.0.0"
+        },
+        "info": {
+          "0409": {
+            "CompanyName": "MOD X - H TEAM",
+            "FileDescription": "MOD X - H TEAM Auto Khong Che QLTK",
+            "FileVersion": "1.0.0.0",
+            "InternalName": "ModX_HTeam_AutoKhongChe",
+            "OriginalFilename": "ModX_HTeam_AutoKhongChe.exe",
+            "ProductName": "MOD X - H TEAM Auto Khong Che",
+            "ProductVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  }
+}

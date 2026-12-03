@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>MOD X · H TEAM — Auto Khống Chế</title>
+  <link rel="icon" href="/favicon.ico" />
+  <style>html,body{background:#0e1118;color:#e6ecf5;margin:0;}</style>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles_combat.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOPBAR NGANG SIÊU GỌN -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-badge">X</div>
+        <div class="brand-info">
+          <span class="brand-title">MOD X · H TEAM</span>
+          <span class="brand-sub">Auto Khống Chế</span>
+        </div>
+        <span id="sse-pill" class="status-pill is-warn" title="Kết nối realtime">
+          <span class="dot"></span>
+          <span id="sse-label">Đang nối...</span>
+        </span>
+        <span id="port-badge" class="port-chip">HTTP: -- · IPC: --</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Điều hướng">
+        <button type="button" class="nav-tab active" data-tab="combat">⚔️ Bàn Combat</button>
+        <button type="button" class="nav-tab" data-tab="settings">⚙️ Cài đặt &amp; SV</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <select id="topbar-win-size" class="select-xs" title="Kích thước cửa sổ game">
+          <option value="320x200">320×200</option>
+          <option value="380x240">380×240</option>
+          <option value="480x300" selected>480×300</option>
+          <option value="640x400">640×400</option>
+          <option value="800x480">800×480</option>
+        </select>
+        <button type="button" id="btn-arrange" class="btn btn-secondary btn-xs" title="Xếp lưới toàn bộ tab game">⊞ Xếp lưới</button>
+        <button type="button" id="btn-show-all" class="btn btn-secondary btn-xs" title="Hiện cửa sổ đang chọn (hoặc tất cả)">Hiện</button>
+        <button type="button" id="btn-hide-all" class="btn btn-secondary btn-xs" title="Ẩn cửa sổ đang chọn (hoặc tất cả)">Ẩn</button>
+        <button type="button" id="btn-privacy" class="btn btn-ghost btn-xs" title="Che tài khoản &amp; tiêu đề cửa sổ">👁 Che TK</button>
+        <button type="button" id="btn-toggle-log" class="btn btn-ghost btn-xs">
+          📜 Log <span id="log-count" class="count-pill">0</span>
+        </button>
+        <button type="button" id="btn-shutdown" class="btn btn-danger-ghost btn-xs" title="Tắt toàn bộ tab game và thoát QLTK">⏻ Tắt</button>
+      </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="main-area">
+      <!-- TAB 1: BÀN COMBAT 1 MÀN HÌNH NGANG (ZERO TAB SWITCHING) -->
+      <section id="tab-combat" class="tab-pane active">
+        <!-- Dải lệnh nhanh 1 dòng -->
+        <div class="action-strip">
+          <div id="kpi-strip" class="kpi-row"></div>
+          <div class="action-buttons">
+            <input type="text" id="acc-search" class="input-xs search-box" placeholder="Tìm TK / NV / SV..." />
+            <button type="button" id="btn-add-acc" class="btn btn-primary btn-sm">+ Thêm Acc</button>
+            <button type="button" id="btn-bulk-import" class="btn btn-sky btn-sm">Nhập nhanh</button>
+            <span class="v-sep"></span>
+            <button type="button" id="btn-start-sel" class="btn btn-success btn-sm">▶ Mở Game</button>
+            <button type="button" id="btn-stop-sel" class="btn btn-danger btn-sm">⏹ Tắt Tab</button>
+            <span class="v-sep"></span>
+            <button type="button" id="btn-auto-on" class="btn btn-amber btn-sm">⚔️ Bật Auto</button>
+            <button type="button" id="btn-auto-off" class="btn btn-secondary btn-sm">⏸ Dừng Auto</button>
+            <button type="button" id="btn-auto-resume" class="btn btn-purple btn-sm" title="Hủy nhường thao tác tay và giao lại cho Auto">🔄 Tiếp tục</button>
+            <button type="button" id="btn-goto-now" class="btn btn-ghost btn-sm" title="Ép acc đang chọn đi ngay tới Map/Khu chỉ định">📍 Về Map</button>
+          </div>
+        </div>
+
+        <!-- Thanh Gán Nhanh Map · Khu · Goback (1 dòng ngang) -->
+        <div class="assign-bar">
+          <div class="assign-left">
+            <span class="assign-tag">GÁN NHANH</span>
+            <span id="sel-count-label" class="sel-count">Chọn: 0 acc</span>
+          </div>
+          <div class="assign-fields">
+            <label class="inline-field">
+              <span>Map</span>
+              <select id="quick-map" class="select-xs map-select"></select>
+            </label>
+            <label class="inline-field">
+              <span>Khu</span>
+              <input type="number" id="quick-zone" class="input-xs num-xs" min="-1" max="200" value="-1" title="-1 = Tự do / giữ khu" />
+            </label>
+            <label class="inline-check" title="Tự động quay về map/khu khi chết, về làng hoặc rớt mạng">
+              <input type="checkbox" id="quick-goback" checked />
+              <span>Goback</span>
+            </label>
+            <label class="inline-check" title="Bồi thêm chiêu sát thương thường ngoài các chiêu khống chế">
+              <input type="checkbox" id="quick-dps" checked />
+              <span>Đánh thường</span>
+            </label>
+            <label class="inline-check" title="Bám đuổi (DCTT) theo CharID ưu tiên đầu tiên">
+              <input type="checkbox" id="quick-chase" />
+              <span>Bám đuổi</span>
+            </label>
+            <button type="button" id="btn-apply-assign" class="btn btn-primary btn-xs">Áp dụng (Sync ngay)</button>
+            <button type="button" id="btn-del-sel" class="btn btn-danger-ghost btn-xs" title="Xóa các tài khoản đang tích chọn">Xóa Acc</button>
+          </div>
+        </div>
+
+        <!-- KHÔNG GIAN COMBAT CHIA NGANG 2 CỘT -->
+        <div class="combat-split">
+          <!-- CỘT TRÁI: BẢNG DÀN ACC -->
+          <div class="pane-accounts">
+            <div class="table-scroll">
+              <table class="acc-table">
+                <thead>
+                  <tr>
+                    <th class="col-chk"><input type="checkbox" id="chk-all" title="Chọn tất cả" /></th>
+                    <th class="col-id">#</th>
+                    <th>Tài khoản / Nhân vật</th>
+                    <th>Server</th>
+                    <th>Map / Khu (Hiện → Đích)</th>
+                    <th>Trạng thái</th>
+                    <th class="col-ops">Thao tác nhanh</th>
+                  </tr>
+                </thead>
+                <tbody id="acc-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CỘT PHẢI: RADAR QUÉT KHU & GHIM MỤC TIÊU TỨC THÌ -->
+          <aside class="pane-combat">
+            <!-- Header acc đang xem -->
+            <div class="combat-head">
+              <div class="combat-head-left">
+                <div class="combat-acc-title" id="active-acc-title">Chưa chọn tài khoản</div>
+                <div class="combat-acc-meta" id="active-acc-meta">Click 1 dòng bên trái để quét khu &amp; ghim mục tiêu</div>
+              </div>
+              <div class="combat-head-actions">
+                <button type="button" id="btn-active-focus" class="btn btn-secondary btn-xs" title="Đưa cửa sổ game lên trên cùng">👁 Focus</button>
+                <button type="button" id="btn-active-resume" class="btn btn-purple btn-xs" title="Hủy nhường thao tác tay">🔄 Hủy nhường</button>
+                <button type="button" id="btn-active-toggle-auto" class="btn btn-amber btn-xs">⚔️ Auto</button>
+              </div>
+            </div>
+
+            <!-- NỬA TRÊN: RADAR QUÉT KHU TRỰC TIẾP -->
+            <div class="radar-section">
+              <div class="section-bar">
+                <div class="section-title">
+                  <span>📡 Radar Khu Trực Tiếp</span>
+                  <span id="radar-loc" class="mini-pill">--</span>
+                </div>
+                <div class="section-tools">
+                  <label class="inline-check mini-chk">
+                    <input type="checkbox" id="radar-hide-pet" checked />
+                    <span>Ẩn Đệ</span>
+                  </label>
+                  <label class="inline-check mini-chk">
+                    <input type="checkbox" id="radar-only-flag" />
+                    <span>Có Cờ</span>
+                  </label>
+                  <button type="button" id="btn-scan-now" class="btn btn-sky btn-xs" title="Phím tắt F5">📡 Quét (F5)</button>
+                </div>
+              </div>
+              <div class="radar-table-wrap">
+                <table class="radar-table">
+                  <thead>
+                    <tr>
+                      <th>Nhân vật / ID</th>
+                      <th>HP · Cờ · CC</th>
+                      <th class="col-pin-ops">Ghim 1-Click</th>
+                    </tr>
+                  </thead>
+                  <tbody id="radar-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- NỬA DƯỚI: GHIM NHANH 1 DÒNG & CHIP MỤC TIÊU -->
+            <div class="pins-section">
+              <div class="quick-pin-form">
+                <select id="pin-type" class="select-xs">
+                  <option value="id">CharID</option>
+                  <option value="name">Tên NV</option>
+                  <option value="clan">ClanID</option>
+                </select>
+                <input type="text" id="pin-value" class="input-xs pin-input" placeholder="Nhập ID / Tên / ClanID rồi Enter..." />
+                <button type="button" id="btn-pin-acc" class="btn btn-sky btn-xs">+ Acc này</button>
+                <button type="button" id="btn-pin-shared" class="btn btn-amber btn-xs">+ Tất cả</button>
+              </div>
+
+              <div class="pin-groups">
+                <div class="pin-group">
+                  <div class="pin-group-head">
+                    <span>🌐 Ghim Dùng Chung (Tất cả Acc) <b id="shared-pin-count">0</b></span>
+                    <button type="button" id="btn-clear-shared-pins" class="link-btn">Xóa hết</button>
+                  </div>
+                  <div id="shared-pin-chips" class="chip-list"></div>
+                </div>
+
+                <div class="pin-group">
+                  <div class="pin-group-head">
+                    <span>
+                      🎯 Ghim Riêng Acc Đang Chọn <b id="acc-pin-count">0</b>
+                      <label class="inline-check mini-chk" style="margin-left:8px;">
+                        <input type="checkbox" id="chk-use-shared" checked />
+                        <span>Ăn cả list chung</span>
+                      </label>
+                    </span>
+                    <button type="button" id="btn-clear-acc-pins" class="link-btn">Xóa hết</button>
+                  </div>
+                  <div id="acc-pin-chips" class="chip-list"></div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: CÀI ĐẶT & DANH SÁCH SERVER -->
+      <section id="tab-settings" class="tab-pane">
+        <div class="settings-grid">
+          <div class="card">
+            <h3 class="card-title">⚙️ Cấu hình Client Unity &amp; Hệ thống</h3>
+            <div class="form-grid">
+              <label class="field">
+                <span>Đường dẫn Client Unity (AutoPro250.exe)</span>
+                <input type="text" id="set-client-path" class="input-sm" />
+              </label>
+              <div class="field-row-2">
+                <label class="field">
+                  <span>Giãn nhịp mở tab (ms)</span>
+                  <input type="number" id="set-launch-gap" class="input-sm" min="200" max="15000" />
+                </label>
+                <label class="field">
+                  <span>Thời gian nhường thao tác tay (ms)</span>
+                  <input type="number" id="set-yield-ms" class="input-sm" min="500" max="30000" />
+                </label>
+              </div>
+              <div class="field-row-2">
+                <label class="field">
+                  <span>Cổng HTTP QLTK (cần mở lại tool)</span>
+                  <input type="number" id="set-http-port" class="input-sm" min="1024" max="65535" />
+                </label>
+                <label class="field">
+                  <span>Cổng TCP IPC (cần mở lại tool)</span>
+                  <input type="number" id="set-tcp-port" class="input-sm" min="1024" max="65535" />
+                </label>
+              </div>
+              <div class="card-actions">
+                <button type="button" id="btn-save-settings" class="btn btn-primary">Lưu Cài Đặt</button>
+              </div>
+            </div>
+            <div class="guide-box">
+              <b>Mẹo thao tác nhanh khi combat:</b>
+              <ul>
+                <li><b>Click 1 lần</b> vào dòng acc bên trái → Cột phải hiện ngay Radar khu &amp; danh sách ghim của acc đó.</li>
+                <li><b>Double-click</b> vào dòng acc → Đưa thẳng cửa sổ game lên trên cùng để bấm tay.</li>
+                <li>Bấm <b>F5</b> bất cứ lúc nào trên QLTK để quét lại khu của acc đang chọn.</li>
+                <li>Khi bạn <b>bấm phím tắt / di chuyển / đổi map bằng tay</b> trong tab game, Auto tự nhường quyền và <b>không kéo ngược về map cũ</b> cho tới khi bạn bấm <b>🔄 Tiếp tục</b> hoặc gán lại Map/Khu mới.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">🌐 Danh sách Máy Chủ NRO</h3>
+            <p class="card-desc">Mỗi dòng định dạng: <code>Tên|Host|Port</code> (mặc định đã nạp đủ 22 Vũ Trụ chuẩn).</p>
+            <textarea id="set-servers-text" class="textarea-code" rows="16"></textarea>
+            <div class="card-actions">
+              <button type="button" id="btn-save-servers" class="btn btn-primary">Lưu Danh Sách Server</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- KHAY NHẬT KÝ THU GỌN -->
+    <div id="log-drawer" class="log-drawer collapsed">
+      <div class="log-head">
+        <span>📜 Nhật ký Realtime (IPC · Combat · Goback · Nhường tay)</span>
+        <div class="log-head-btns">
+          <button type="button" id="btn-clear-log" class="btn btn-ghost btn-xs">Xóa log</button>
+          <button type="button" id="btn-close-log" class="btn btn-ghost btn-xs">Đóng</button>
+        </div>
+      </div>
+      <div id="log-body" class="log-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL THÊM / SỬA 1 TÀI KHOẢN -->
+  <div id="modal-account" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="modal-acc-title">Thêm Tài Khoản</span>
+        <button type="button" class="modal-close" data-close="modal-account">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="m-acc-id" value="0" />
+        <div class="field-row-2">
+          <label class="field">
+            <span>Tài khoản *</span>
+            <input type="text" id="m-acc-user" class="input-sm" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>Mật khẩu <small id="m-acc-pass-hint">(bắt buộc)</small></span>
+            <input type="password" id="m-acc-pass" class="input-sm" autocomplete="off" />
+          </label>
+        </div>
+        <div class="field-row-2">
+          <label class="field">
+            <span>Máy chủ</span>
+            <select id="m-acc-server" class="input-sm"></select>
+          </label>
+          <label class="field">
+            <span>Custom Server (tùy chọn host:port)</span>
+            <input type="text" id="m-acc-custom-srv" class="input-sm" placeholder="Để trống nếu dùng SV bên trái" />
+          </label>
+        </div>
+        <div class="field-row-2">
+          <label class="field">
+            <span>Proxy (http/socks5 host:port[:user:pass])</span>
+            <input type="text" id="m-acc-proxy" class="input-sm" placeholder="socks5:1.2.3.4:1080:user:pass" />
+          </label>
+          <label class="field">
+            <span>Ghi chú</span>
+            <input type="text" id="m-acc-note" class="input-sm" placeholder="TDHS / Trói / Xayda..." />
+          </label>
+        </div>
+        <div class="check-row">
+          <label class="inline-check"><input type="checkbox" id="m-acc-use-proxy" /><span>Dùng Proxy</span></label>
+          <label class="inline-check"><input type="checkbox" id="m-acc-auto" checked /><span>Bật Auto Khống Chế</span></label>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary btn-sm" data-close="modal-account">Hủy</button>
+        <button type="button" id="btn-modal-save-acc" class="btn btn-primary btn-sm">Lưu Tài Khoản</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL NHẬP HÀNG LOẠT -->
+  <div id="modal-bulk" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>Nhập Tài Khoản Hàng Loạt</span>
+        <button type="button" class="modal-close" data-close="modal-bulk">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="card-desc">Mỗi dòng 1 acc: <code>user|pass</code> hoặc <code>user|pass|so_sv|proxy</code> (ví dụ: <code>0202010604|123456|7</code>).</p>
+        <div class="field-row-2" style="margin-bottom:8px;">
+          <label class="field">
+            <span>Server mặc định (nếu dòng không ghi)</span>
+            <select id="m-bulk-server" class="input-sm"></select>
+          </label>
+          <label class="inline-check" style="align-self:end;padding-bottom:6px;">
+            <input type="checkbox" id="m-bulk-auto" checked />
+            <span>Bật sẵn Auto Khống Chế</span>
+          </label>
+        </div>
+        <textarea id="m-bulk-text" class="textarea-code" rows="9" placeholder="taikhoan1|matkhau1|7&#10;taikhoan2|matkhau2|7|socks5:1.2.3.4:1080"></textarea>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary btn-sm" data-close="modal-bulk">Hủy</button>
+        <button type="button" id="btn-modal-do-bulk" class="btn btn-primary btn-sm">Nhập Ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-wrap" class="toast-wrap"></div>
+
+  <script src="js/maps.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/accounts_table.js"></script>
+  <script src="js/combat_panel.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+======================================================================
+  MOD X · H TEAM — AUTO KHONG CHE (GOI DAU CC + DANH THUONG + GOBACK)
+  Cong tai chinh thuc: https://antibug.online
+  Ma nguon mo GitHub : https://github.com/Vhju0404/modx-autokhongche
+======================================================================
+
+[1] CACH CAI DAT NHANH
+- Giai nen toan bo file ZIP ra thu muc rieng (vi du C:\ModX_AutoKhongChe\).
+  KHONG mo truc tiep ben trong WinRAR.
+- Mo file ModX_HTeam_AutoKhongChe.exe -> giao dien QLTK tu dong bat tai
+  http://127.0.0.1:20295.
+
+[2] THEM ACC & MO GAME
+- Bam "+ Them Acc" hoac "Nhap nhanh" (dang: user|pass|so_sv|proxy).
+- Tich chon acc -> bam "Mo Game" (hoac nut Play tren tung dong).
+- Double-click vao 1 dong acc de dua cua so game len tren cung ngay lap tuc.
+
+[3] GAN MAP / KHU / GOBACK / COMBAT
+- O thanh GAN NHANH: chon Map (165 map NRO) + Khu (-1..200), tich:
+  + Goback      : tu quay ve Map/Khu khi chet, ve lang hoac rot mang.
+  + Danh thuong : tu boi chieu sat thuong thuong khi muc tieu dang dinh CC.
+  + Bam duoi    : DCTT bam theo CharID uu tien dau tien.
+- Bam "Ap dung (Sync ngay)" de day nong xuong game.
+
+[4] RADAR QUET KHU & GHIM MUC TIEU 1-CLICK
+- Click 1 dong acc ben trai -> cot phai hien Radar Khu Truc Tiep.
+- Nhan phim F5 (hoac nut Quet) de lam moi danh sach nguoi trong khu.
+- Bam 1 cham:
+  + [Acc]  : ghim rieng cho acc dang chon.
+  + [All]  : ghim dung chung cho TAT CA acc.
+  + [Bang] : ghim ca ClanID cho tat ca acc.
+- Hoac go thang ID / Ten / ClanID vao o nhap nhanh 1 dong -> Enter.
+
+[5] TOAN QUYEN BAM TAY TRONG TAB GAME
+- Bam phim tat / di chuyen tay trong tab game -> Auto tu nhuong 3s.
+- Chu dong chuyen map bang tay -> Auto chuyen sang Nhuong tay (doi map),
+  KHONG tu Goback keo nguoc cho toi khi ban bam "Tiep tuc" hoac gan lai Map.
+
+[6] BAO MAT 100% CUC BO
+- Mat khau duoc ma hoa AES-256-GCM tren chinh o cung may ban.
+- Khong keylog, full ma nguon cong khai tai:
+  https://github.com/Vhju0404/modx-autokhongche
+======================================================================
